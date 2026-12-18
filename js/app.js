@@ -20,6 +20,13 @@
   const DEFAULT_FONT_SIZE = 3;
   const DEFAULT_IMAGE_FIT = 'contain';
   const DEFAULT_MEDIA_MODE = DATA.mediaPriority === 'video-first' ? 'video-first' : 'image-first';
+  const compactMediaQuery = global.matchMedia
+    ? global.matchMedia('(max-width: 760px), (max-height: 520px) and (orientation: landscape)')
+    : null;
+
+  function isCompactDevice() {
+    return Boolean(compactMediaQuery && compactMediaQuery.matches);
+  }
 
   /* ========================================================================
      1. PLACEHOLDER ARTÍSTICO SVG PAPERCUT (SI NO EXISTE VIDEO NI IMAGEN)
@@ -326,7 +333,7 @@
     }
 
     function prefetchScene(mediaKey) {
-      if (!mediaKey) return;
+      if (!mediaKey || isCompactDevice()) return;
       const scene = getSceneDef(mediaKey);
       const images = getCandidates(scene.image);
       if (images.length > 0) {
@@ -455,6 +462,16 @@
 
     function show(mediaKey, forceReload) {
       const targetKey = mediaKey || 'portada';
+
+      // En dispositivos pequeños (celulares): modo solo texto, no descargar videos ni imágenes.
+      if (isCompactDevice()) {
+        loadToken += 1;
+        releaseLayer(layers[0]);
+        releaseLayer(layers[1]);
+        activeMediaKey = null;
+        activeResolvedSrc = null;
+        return;
+      }
 
       // CONTINUIDAD ESTRICTA: si la diapositiva pertenece a la misma escena,
       // no recargar ni reiniciar el video (salvo cambio explícito de modo video/imagen).
@@ -1289,6 +1306,20 @@
 
     doc.addEventListener('fullscreenchange', updateFullscreenUI);
     doc.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+    // Al cambiar entre celular y tablet/escritorio (p. ej. al rotar o redimensionar)
+    if (compactMediaQuery) {
+      const onViewportChange = function () {
+        const currentSlide = state.deck ? state.deck.slides[state.slideIndex] : null;
+        const key = currentSlide ? currentSlide.mediaKey : 'portada';
+        stage.show(key, true);
+      };
+      if (typeof compactMediaQuery.addEventListener === 'function') {
+        compactMediaQuery.addEventListener('change', onViewportChange);
+      } else if (typeof compactMediaQuery.addListener === 'function') {
+        compactMediaQuery.addListener(onViewportChange);
+      }
+    }
   }
 
   /* ========================================================================
