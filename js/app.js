@@ -180,6 +180,7 @@
     let loadToken = 0;
     let svgCounter = 0;
     const failedUrls = new Set();
+    const prefetchedUrls = new Set();
 
     function getSceneDef(key) {
       if (DATA.media[key]) {
@@ -198,7 +199,7 @@
       return DATA.media.portada;
     }
 
-    function tryLoadVideo(src) {
+    function tryLoadVideo(src, timeoutMs) {
       return new Promise(function (resolve, reject) {
         if (!src || failedUrls.has(src)) {
           reject(new Error('video-skipped'));
@@ -221,15 +222,17 @@
         video.setAttribute('disablepictureinpicture', '');
 
         let settled = false;
+        const limit = typeof timeoutMs === 'number' ? timeoutMs : 15000;
         const timer = setTimeout(function () {
-          fail();
-        }, 8000);
+          // No agregamos timeouts a failedUrls para permitir reintentos si la red se estabiliza
+          abort('video-timeout', false);
+        }, limit);
 
         function cleanupListeners() {
           clearTimeout(timer);
           video.removeEventListener('loadeddata', succeed);
           video.removeEventListener('canplay', succeed);
-          video.removeEventListener('error', fail);
+          video.removeEventListener('error', onError);
         }
 
         function succeed() {
@@ -245,20 +248,26 @@
           resolve(video);
         }
 
-        function fail() {
+        function abort(reason, markFailed) {
           if (settled) return;
           settled = true;
           cleanupListeners();
-          failedUrls.add(src);
+          if (markFailed) {
+            failedUrls.add(src);
+          }
           video.pause();
           video.removeAttribute('src');
           try { video.load(); } catch (_) { /* noop */ }
-          reject(new Error('video-failed'));
+          reject(new Error(reason));
+        }
+
+        function onError() {
+          abort('video-failed', true);
         }
 
         video.addEventListener('loadeddata', succeed);
         video.addEventListener('canplay', succeed);
-        video.addEventListener('error', fail);
+        video.addEventListener('error', onError);
         video.src = src;
         try { video.load(); } catch (_) { /* noop */ }
       });
@@ -301,6 +310,55 @@
       });
     }
 
+    function getCandidates(raw) {
+      return Array.isArray(raw) ? raw : (raw ? [raw] : []);
+    }
+
+    function addPrefetchLink(url) {
+      if (!url || failedUrls.has(url) || prefetchedUrls.has(url)) return;
+      prefetchedUrls.add(url);
+      try {
+        const link = doc.createElement('link');
+        link.rel = 'prefetch';
+        link.href = url;
+        doc.head.appendChild(link);
+      } catch (_) { /* noop */ }
+    }
+
+    function prefetchScene(mediaKey) {
+      if (!mediaKey) return;
+      const scene = getSceneDef(mediaKey);
+      const images = getCandidates(scene.image);
+      if (images.length > 0) {
+        addPrefetchLink(images[0]);
+      }
+      if (state.mediaMode === 'video-first') {
+        const videos = getCandidates(scene.video);
+        if (videos.length > 0) {
+          addPrefetchLink(videos[0]);
+        }
+      }
+    }
+
+    async function loadDirectVideo(sceneKey) {
+      const scene = getSceneDef(sceneKey);
+      const candidates = getCandidates(scene.video);
+      for (let i = 0; i < candidates.length; i += 1) {
+        const src = candidates[i];
+        if (!src || failedUrls.has(src)) continue;
+        if (src === activeResolvedSrc) {
+          return { reuseCurrent: true, src: src, resolvedFrom: sceneKey, type: 'video' };
+        }
+        try {
+          const node = await tryLoadVideo(src, 15000);
+          return { node: node, src: src, resolvedFrom: sceneKey, type: 'video' };
+        } catch (_) {
+          // Probar siguiente alias de video si existe
+        }
+      }
+      return null;
+    }
+
     async function resolveSceneNode(startKey, modeOverride) {
       const visited = new Set();
       let currentKey = startKey || 'portada';
@@ -314,8 +372,7 @@
 
         for (let i = 0; i < order.length; i += 1) {
           const kind = order[i];
-          const raw = kind === 'video' ? scene.video : scene.image;
-          const candidates = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+          const candidates = getCandidates(kind === 'video' ? scene.video : scene.image);
 
           for (let j = 0; j < candidates.length; j += 1) {
             const src = candidates[j];
@@ -326,7 +383,7 @@
             }
 
             try {
-              const node = kind === 'video' ? await tryLoadVideo(src) : await tryLoadImage(src);
+              const node = kind === 'video' ? await tryLoadVideo(src, 15000) : await tryLoadImage(src);
               return { node: node, src: src, resolvedFrom: currentKey, type: kind };
             } catch (_) {
               // Probar siguiente alias o tipo de recurso
@@ -355,6 +412,47 @@
       layer.innerHTML = '';
     }
 
+    function disposeUnusedResult(result) {
+      if (result && result.type === 'video' && result.node) {
+        result.node.pause();
+        result.node.removeAttribute('src');
+        try { result.node.load(); } catch (_) { /* noop */ }
+      }
+    }
+
+    function mountResult(result, isInitialRender) {
+      activeResolvedSrc = result.src;
+
+      if (isInitialRender) {
+        const firstLayer = layers[activeLayerIdx];
+        releaseLayer(firstLayer);
+        firstLayer.appendChild(result.node);
+        firstLayer.classList.add('is-active');
+        return;
+      }
+
+      const prevIdx = activeLayerIdx;
+      const nextIdx = activeLayerIdx === 0 ? 1 : 0;
+      const prevLayer = layers[prevIdx];
+      const nextLayer = layers[nextIdx];
+
+      releaseLayer(nextLayer);
+      nextLayer.appendChild(result.node);
+
+      // Forzar reflow para disparar crossfade suave de opacidad
+      void nextLayer.offsetWidth;
+      nextLayer.classList.add('is-active');
+      prevLayer.classList.remove('is-active');
+      activeLayerIdx = nextIdx;
+
+      // Liberar memoria del video saliente tras terminar el crossfade
+      setTimeout(function () {
+        if (activeLayerIdx !== prevIdx) {
+          releaseLayer(prevLayer);
+        }
+      }, 820);
+    }
+
     function show(mediaKey, forceReload) {
       const targetKey = mediaKey || 'portada';
 
@@ -366,14 +464,51 @@
 
       const token = ++loadToken;
       const isInitialRender = activeMediaKey === null;
+      const mode = state.mediaMode || DEFAULT_MEDIA_MODE;
 
-      resolveSceneNode(targetKey, state.mediaMode).then(function (result) {
-        if (token !== loadToken) {
-          // Una transición más reciente reemplazó esta carga; liberar si era video
-          if (result.type === 'video' && result.node) {
-            result.node.pause();
-            result.node.removeAttribute('src');
+      // En modo Video: mostrar de inmediato la imagen estática de la escena
+      // (cero congelamiento en la escena anterior) y hacer crossfade al video
+      // en segundo plano en cuanto termine de cargar.
+      if (mode === 'video-first') {
+        const targetScene = getSceneDef(targetKey);
+        const targetVideos = getCandidates(targetScene.video);
+        if (targetVideos.indexOf(activeResolvedSrc) !== -1) {
+          activeMediaKey = targetKey;
+          return;
+        }
+
+        // Paso 1: mostrar imagen estática al instante
+        resolveSceneNode(targetKey, 'image-first').then(function (imgResult) {
+          if (token !== loadToken) {
+            disposeUnusedResult(imgResult);
+            return;
           }
+
+          activeMediaKey = targetKey;
+          if (!imgResult.reuseCurrent) {
+            mountResult(imgResult, isInitialRender);
+          }
+
+          // Paso 2: si esta escena tiene video propio, cargarlo en segundo plano
+          if (state.mediaMode !== 'video-first') return;
+          if (targetVideos.length === 0) return;
+
+          loadDirectVideo(targetKey).then(function (videoResult) {
+            if (!videoResult || videoResult.reuseCurrent) return;
+            if (token !== loadToken || state.mediaMode !== 'video-first') {
+              disposeUnusedResult(videoResult);
+              return;
+            }
+            mountResult(videoResult, false);
+          });
+        });
+        return;
+      }
+
+      // En modo Imagen estática: flujo directo sin descargar video
+      resolveSceneNode(targetKey, 'image-first').then(function (result) {
+        if (token !== loadToken) {
+          disposeUnusedResult(result);
           return;
         }
 
@@ -385,41 +520,13 @@
           return;
         }
 
-        activeResolvedSrc = result.src;
-
-        if (isInitialRender) {
-          const firstLayer = layers[activeLayerIdx];
-          releaseLayer(firstLayer);
-          firstLayer.appendChild(result.node);
-          firstLayer.classList.add('is-active');
-          return;
-        }
-
-        const prevIdx = activeLayerIdx;
-        const nextIdx = activeLayerIdx === 0 ? 1 : 0;
-        const prevLayer = layers[prevIdx];
-        const nextLayer = layers[nextIdx];
-
-        releaseLayer(nextLayer);
-        nextLayer.appendChild(result.node);
-
-        // Forzar reflow para disparar crossfade suave de opacidad
-        void nextLayer.offsetWidth;
-        nextLayer.classList.add('is-active');
-        prevLayer.classList.remove('is-active');
-        activeLayerIdx = nextIdx;
-
-        // Liberar memoria del video saliente tras terminar el crossfade
-        setTimeout(function () {
-          if (activeLayerIdx !== prevIdx) {
-            releaseLayer(prevLayer);
-          }
-        }, 820);
+        mountResult(result, isInitialRender);
       });
     }
 
     return {
       show: show,
+      prefetch: prefetchScene,
       getActiveMediaKey: function () {
         return activeMediaKey;
       }
@@ -920,6 +1027,15 @@
     if (state.indexOpen) {
       renderIndexDrawer();
     }
+
+    // Precargar en segundo plano la siguiente sección distinta mientras se lee la actual
+    for (let i = state.slideIndex + 1; i < total; i += 1) {
+      const nextKey = state.deck.slides[i].mediaKey;
+      if (nextKey && nextKey !== slide.mediaKey) {
+        stage.prefetch(nextKey);
+        break;
+      }
+    }
   }
 
   /* -------------------- Acciones de navegación públicas -------------------- */
@@ -942,6 +1058,7 @@
     els.btnIndex.setAttribute('aria-expanded', 'false');
 
     stage.show('portada');
+    stage.prefetch('todos-los-dias');
     emitStateChange();
   }
 
@@ -1185,6 +1302,7 @@
     bindEvents();
     updateFullscreenUI();
     stage.show('portada');
+    stage.prefetch('todos-los-dias');
     emitStateChange();
   }
 
