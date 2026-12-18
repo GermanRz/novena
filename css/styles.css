@@ -413,6 +413,19 @@ html[data-image-fit="cover"] video.stage-media {
   display: block;
 }
 
+/* Alternancia de icono modo multimedia (Imagen estática / Video animado) */
+.icon-media-image {
+  display: none;
+}
+
+html[data-media-mode="video-first"] .icon-media-video {
+  display: none;
+}
+
+html[data-media-mode="video-first"] .icon-media-image {
+  display: block;
+}
+
 /* Alternancia de icono encuadre de imagen (Completa vertical / Ancho completo) */
 .icon-fit-contain {
   display: none;

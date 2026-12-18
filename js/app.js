@@ -14,10 +14,12 @@
 
   const STORAGE_FONT_KEY = 'novena_font_size';
   const STORAGE_FIT_KEY = 'novena_image_fit';
+  const STORAGE_MEDIA_KEY = 'novena_media_mode';
   const MIN_FONT_SIZE = 1;
   const MAX_FONT_SIZE = 5;
   const DEFAULT_FONT_SIZE = 3;
   const DEFAULT_IMAGE_FIT = 'contain';
+  const DEFAULT_MEDIA_MODE = DATA.mediaPriority === 'video-first' ? 'video-first' : 'image-first';
 
   /* ========================================================================
      1. PLACEHOLDER ARTÍSTICO SVG PAPERCUT (SI NO EXISTE VIDEO NI IMAGEN)
@@ -299,11 +301,12 @@
       });
     }
 
-    async function resolveSceneNode(startKey) {
+    async function resolveSceneNode(startKey, modeOverride) {
       const visited = new Set();
       let currentKey = startKey || 'portada';
       const primaryScene = getSceneDef(currentKey);
-      const order = DATA.mediaPriority === 'image-first' ? ['image', 'video'] : ['video', 'image'];
+      const mode = modeOverride || state.mediaMode || DEFAULT_MEDIA_MODE;
+      const order = mode === 'image-first' ? ['image', 'video'] : ['video', 'image'];
 
       while (currentKey && !visited.has(currentKey)) {
         visited.add(currentKey);
@@ -352,19 +355,19 @@
       layer.innerHTML = '';
     }
 
-    function show(mediaKey) {
+    function show(mediaKey, forceReload) {
       const targetKey = mediaKey || 'portada';
 
       // CONTINUIDAD ESTRICTA: si la diapositiva pertenece a la misma escena,
-      // no recargar ni reiniciar el video.
-      if (targetKey === activeMediaKey) {
+      // no recargar ni reiniciar el video (salvo cambio explícito de modo video/imagen).
+      if (!forceReload && targetKey === activeMediaKey) {
         return;
       }
 
       const token = ++loadToken;
       const isInitialRender = activeMediaKey === null;
 
-      resolveSceneNode(targetKey).then(function (result) {
+      resolveSceneNode(targetKey, state.mediaMode).then(function (result) {
         if (token !== loadToken) {
           // Una transición más reciente reemplazó esta carga; liberar si era video
           if (result.type === 'video' && result.node) {
@@ -549,6 +552,7 @@
     btnIndex: doc.getElementById('btnIndex'),
     btnFontDec: doc.getElementById('btnFontDec'),
     btnFontInc: doc.getElementById('btnFontInc'),
+    btnMediaMode: doc.getElementById('btnMediaMode'),
     btnImageFit: doc.getElementById('btnImageFit'),
     btnFullscreen: doc.getElementById('btnFullscreen'),
     slideStage: doc.getElementById('slideStage'),
@@ -583,6 +587,7 @@
     slideIndex: 0,
     fontSize: DEFAULT_FONT_SIZE,
     imageFit: DEFAULT_IMAGE_FIT,
+    mediaMode: DEFAULT_MEDIA_MODE,
     indexOpen: false
   };
 
@@ -610,6 +615,7 @@
       mediaKey: currentSlide ? currentSlide.mediaKey : 'portada',
       fontSize: state.fontSize,
       imageFit: state.imageFit,
+      mediaMode: state.mediaMode,
       indexOpen: state.indexOpen
     });
   }
@@ -677,6 +683,49 @@
 
   function toggleImageFit() {
     setImageFit(state.imageFit === 'contain' ? 'cover' : 'contain');
+  }
+
+  /* -------------------- Persistencia de modo multimedia (Imagen / Video) -------------------- */
+  function loadSavedMediaMode() {
+    try {
+      const saved = global.localStorage.getItem(STORAGE_MEDIA_KEY);
+      if (saved === 'image-first' || saved === 'video-first') {
+        return saved;
+      }
+    } catch (_) { /* noop */ }
+    return DEFAULT_MEDIA_MODE;
+  }
+
+  function setMediaMode(mode, skipReload) {
+    const normalized = mode === 'video-first' ? 'video-first' : 'image-first';
+    const changed = state.mediaMode !== normalized;
+    state.mediaMode = normalized;
+    doc.documentElement.setAttribute('data-media-mode', normalized);
+
+    if (els.btnMediaMode) {
+      const label = normalized === 'image-first'
+        ? 'Medio: Imagen estática (pulsar para video animado, tecla V)'
+        : 'Medio: Video animado (pulsar para imagen estática, tecla V)';
+      els.btnMediaMode.title = label;
+      els.btnMediaMode.setAttribute('aria-label', label);
+      els.btnMediaMode.setAttribute('aria-pressed', String(normalized === 'video-first'));
+    }
+
+    try {
+      global.localStorage.setItem(STORAGE_MEDIA_KEY, normalized);
+    } catch (_) { /* noop */ }
+
+    if (!skipReload && changed) {
+      const currentSlide = state.deck ? state.deck.slides[state.slideIndex] : null;
+      const key = currentSlide ? currentSlide.mediaKey : 'portada';
+      stage.show(key, true);
+    }
+
+    emitStateChange();
+  }
+
+  function toggleMediaMode() {
+    setMediaMode(state.mediaMode === 'image-first' ? 'video-first' : 'image-first');
   }
 
   /* -------------------- Renderizado de portada 3 × 3 -------------------- */
@@ -1011,6 +1060,13 @@
       wakeControls();
     });
 
+    if (els.btnMediaMode) {
+      els.btnMediaMode.addEventListener('click', function () {
+        toggleMediaMode();
+        wakeControls();
+      });
+    }
+
     if (els.btnImageFit) {
       els.btnImageFit.addEventListener('click', function () {
         toggleImageFit();
@@ -1084,6 +1140,12 @@
         return;
       }
 
+      if (key === 'v' || key === 'V') {
+        e.preventDefault();
+        toggleMediaMode();
+        return;
+      }
+
       if (state.view !== 'reader') return;
 
       if (key === 'Escape') {
@@ -1119,6 +1181,7 @@
     renderDaysGrid();
     setFontSize(loadSavedFontSize());
     setImageFit(loadSavedImageFit());
+    setMediaMode(loadSavedMediaMode(), true);
     bindEvents();
     updateFullscreenUI();
     stage.show('portada');
@@ -1137,6 +1200,8 @@
     decreaseFont: function () { setFontSize(state.fontSize - 1); },
     setImageFit: setImageFit,
     toggleImageFit: toggleImageFit,
+    setMediaMode: setMediaMode,
+    toggleMediaMode: toggleMediaMode,
     toggleIndex: toggleIndex,
     toggleFullscreen: toggleFullscreen,
     getState: getStateSnapshot
