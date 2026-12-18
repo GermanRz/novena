@@ -1,0 +1,20 @@
+{
+  "name": "Novena de Aguinaldos",
+  "short_name": "Novena",
+  "description": "Aplicación interactiva offline para rezar y proyectar la Novena de Aguinaldos tradicional en formato horizontal 16:9.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0F2334",
+  "theme_color": "#0F2334",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "./assets/img/icon-novena.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

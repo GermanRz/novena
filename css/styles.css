@@ -1,0 +1,1079 @@
+/* ==========================================================================
+   Novena de Aguinaldos — Dirección Artística: Libro Ilustrado Nocturno
+   Estética papercut editorial optimizada para proyección 16:9 a media luz.
+   ========================================================================== */
+
+:root {
+  /* Paleta nocturna mate */
+  --bg-midnight: #0F2334;
+  --bg-midnight-deep: #091724;
+  --bg-surface: #132A3E;
+  --bg-surface-hover: #19354D;
+  --bg-drawer: #112639;
+
+  /* Dorados cálidos mate y acento terracota */
+  --gold: #D9B96E;
+  --gold-bright: #EAD086;
+  --gold-dim: rgba(217, 185, 110, 0.34);
+  --gold-faint: rgba(217, 185, 110, 0.14);
+  --terracotta: #A84E32;
+  --terracotta-hover: #BD5A3B;
+  --terracotta-border: rgba(234, 208, 134, 0.45);
+
+  /* Tinta crema de alto contraste para lectura a distancia */
+  --cream: #F7F0E2;
+  --cream-soft: #D5CBB7;
+  --cream-muted: rgba(247, 240, 226, 0.62);
+
+  /* Tipografía editorial clásica con fallbacks locales 100 % offline */
+  --font-display: 'Cinzel', 'Playfair Display', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-body: 'Lora', 'Merriweather', Georgia, 'Cambria', 'Times New Roman', serif;
+
+  /* Escala tipográfica (5 niveles controlados por data-font-size) */
+  --font-scale: 1;
+
+  /* Simetría exacta del marco ornamental en ambos paneles */
+  --frame-inset: clamp(12px, 1.9vh, 22px);
+  --frame-inner-gap: 6px;
+
+  /* Tiempos de transición sobrios */
+  --t-fast: 180ms ease;
+  --t-text: 260ms ease;
+  --t-stage: 750ms ease;
+}
+
+/* Niveles de tamaño de letra (persistidos en localStorage) */
+html[data-font-size="1"] { --font-scale: 0.84; }
+html[data-font-size="2"] { --font-scale: 0.92; }
+html[data-font-size="3"] { --font-scale: 1; }
+html[data-font-size="4"] { --font-scale: 1.1; }
+html[data-font-size="5"] { --font-scale: 1.2; }
+
+/* Reset sobrio */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-midnight-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:focus-visible {
+  outline: 1.5px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   LAYOUT DIVIDIDO 50 / 50 HORIZONTAL (100vw × 100vh)
+   ========================================================================== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ==========================================================================
+   MITAD IZQUIERDA: ESCENARIO VISUAL MULTIMEDIA ENMARCADO
+   ========================================================================== */
+.stage-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-midnight);
+  border-right: 1px solid var(--gold-faint);
+  isolation: isolate;
+}
+
+.stage-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.stage-viewport {
+  position: absolute;
+  inset: calc(var(--frame-inset) + var(--frame-inner-gap));
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0C1F30 0%, #081523 100%);
+  z-index: 2;
+}
+
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--t-stage);
+  will-change: opacity;
+  z-index: 1;
+}
+
+.stage-layer.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.stage-media {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+img.stage-media,
+video.stage-media {
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* Modo ajustada: imagen completa verticalmente dentro del marco */
+html[data-image-fit="contain"] img.stage-media,
+html[data-image-fit="contain"] video.stage-media {
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* Modo ancho completo: ocupa todo el ancho del marco, centrada verticalmente */
+html[data-image-fit="cover"] img.stage-media,
+html[data-image-fit="cover"] video.stage-media {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Viñeta perimetral muy sutil para que las esquinas doradas resalten sobre la ilustración */
+.stage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(8, 21, 35, 0) 68%,
+    rgba(8, 21, 35, 0.26) 100%
+  );
+}
+
+.stage-frame {
+  z-index: 6;
+}
+
+/* Placeholder artístico SVG papercut (cuando aún no existen .mp4 ni .jpg) */
+.stage-placeholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stage-placeholder .star-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: starPulse 5.8s ease-in-out infinite;
+}
+
+.stage-placeholder .star-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: haloBreath 7.2s ease-in-out infinite;
+}
+
+.stage-placeholder .twinkle-a {
+  animation: starTwinkle 4.4s ease-in-out infinite;
+}
+
+.stage-placeholder .twinkle-b {
+  animation: starTwinkle 5.6s ease-in-out 1.4s infinite;
+}
+
+.stage-placeholder .twinkle-c {
+  animation: starTwinkle 6.2s ease-in-out 2.5s infinite;
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.78;
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+/* ==========================================================================
+   MITAD DERECHA: PANEL DE LECTURA CON TEXTURA DE PAPEL Y MARCO ORNAMENTAL
+   ========================================================================== */
+.reading-panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-midnight);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Textura sutil de papel nocturno mediante ruido SVG inline de muy baja opacidad */
+.reading-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Marco ornamental SVG inline (sin deformación en las esquinas) */
+.ornamental-frame {
+  position: absolute;
+  inset: var(--frame-inset);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.frame-border-outer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(217, 185, 110, 0.42);
+}
+
+.frame-border-inner {
+  position: absolute;
+  inset: var(--frame-inner-gap);
+  border: 1px solid rgba(217, 185, 110, 0.18);
+}
+
+.corner-ornament {
+  position: absolute;
+  width: clamp(54px, 7.6vh, 84px);
+  height: clamp(54px, 7.6vh, 84px);
+  display: block;
+}
+
+.corner-tl {
+  top: -7px;
+  left: -7px;
+}
+
+.corner-tr {
+  top: -7px;
+  right: -7px;
+  transform: scaleX(-1);
+}
+
+.corner-bl {
+  bottom: -7px;
+  left: -7px;
+  transform: scaleY(-1);
+}
+
+.corner-br {
+  bottom: -7px;
+  right: -7px;
+  transform: scale(-1, -1);
+}
+
+/* ==========================================================================
+   BARRA DE HERRAMIENTAS DISCRETA (ESQUINA SUPERIOR DERECHA)
+   ========================================================================== */
+.toolbar {
+  position: absolute;
+  top: clamp(22px, 3.1vh, 34px);
+  right: clamp(24px, 3.2vw, 40px);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.42;
+  transition: opacity var(--t-fast);
+}
+
+.toolbar:hover,
+.toolbar:focus-within,
+.reading-panel.controls-awake .toolbar {
+  opacity: 0.96;
+}
+
+.tool-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gold-dim);
+  background-color: rgba(15, 35, 52, 0.88);
+}
+
+.tool-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-dim);
+  background-color: rgba(15, 35, 52, 0.88);
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.tool-group .tool-btn {
+  border: none;
+  background: transparent;
+}
+
+.tool-group .tool-btn + .tool-btn {
+  border-left: 1px solid var(--gold-dim);
+}
+
+.tool-btn-text {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tool-btn:hover:not(:disabled),
+.tool-btn:active:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--gold);
+  color: var(--cream);
+}
+
+.tool-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* Alternancia de icono pantalla completa */
+.icon-fs-exit {
+  display: none;
+}
+
+.is-fullscreen .icon-fs-enter {
+  display: none;
+}
+
+.is-fullscreen .icon-fs-exit {
+  display: block;
+}
+
+/* Alternancia de icono encuadre de imagen (Completa vertical / Ancho completo) */
+.icon-fit-contain {
+  display: none;
+}
+
+html[data-image-fit="cover"] .icon-fit-cover {
+  display: none;
+}
+
+html[data-image-fit="cover"] .icon-fit-contain {
+  display: block;
+}
+
+/* ==========================================================================
+   ÁREA CENTRAL DE CONTENIDO
+   ========================================================================== */
+.panel-content {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(66px, 9.2vh, 92px) clamp(30px, 3.4vw, 54px) clamp(24px, 3.2vh, 38px);
+}
+
+/* En modo lectura reservamos espacio inferior para los controles de navegación */
+.app-shell[data-view="reader"] .panel-content {
+  padding-top: clamp(70px, 9.8vh, 96px);
+  padding-bottom: clamp(68px, 9.8vh, 96px);
+}
+
+/* Ornamento divisor con estrella de 8 puntas */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(260px, 68%);
+  margin: clamp(8px, 1.3vh, 14px) auto;
+}
+
+.ornament-divider-compact {
+  width: min(190px, 52%);
+  margin: clamp(6px, 1vh, 12px) auto 0;
+}
+
+.divider-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim) 45%, var(--gold) 100%);
+}
+
+.divider-line:last-child {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-dim) 55%, transparent);
+}
+
+/* ==========================================================================
+   VISTA 1: PORTADA / SELECTOR DE DÍAS (3 × 3)
+   ========================================================================== */
+.home-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: clamp(12px, 2vh, 22px);
+}
+
+.home-header {
+  width: 100%;
+}
+
+.home-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.15vh, 0.84rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.home-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vh, 2.55rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: var(--cream);
+}
+
+.home-subtitle {
+  margin: 0;
+  font-size: clamp(0.84rem, 1.45vh, 1.02rem);
+  font-style: italic;
+  color: var(--cream-soft);
+}
+
+/* Cuadrícula 3 × 3 de botones táctiles ornamentales */
+.days-grid {
+  width: 100%;
+  max-width: 520px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 54vh;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: clamp(8px, 1.4vh, 15px);
+}
+
+.day-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: clamp(6px, 1vh, 12px) 8px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-dim);
+  color: var(--cream);
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+/* Filete interior ornamental clásico */
+.day-btn::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--gold-faint);
+  pointer-events: none;
+  transition: border-color var(--t-fast);
+}
+
+.day-btn:hover,
+.day-btn:focus-visible {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--gold-bright);
+}
+
+.day-btn:hover::before,
+.day-btn:focus-visible::before {
+  border-color: rgba(234, 208, 134, 0.38);
+}
+
+.day-btn:active {
+  transform: scale(0.98);
+  background-color: var(--terracotta);
+  border-color: var(--gold-bright);
+}
+
+.day-btn.is-today {
+  border-color: var(--gold);
+  background-color: #163147;
+}
+
+.day-btn.is-today::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-bright);
+  transform: rotate(45deg);
+}
+
+.day-btn-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.85vh, 1.24rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+}
+
+.day-btn-date {
+  font-size: clamp(0.72rem, 1.25vh, 0.88rem);
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.home-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: clamp(4px, 0.8vh, 10px);
+}
+
+/* Botón destacado en terracota suave */
+.btn-primary-terracotta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: clamp(10px, 1.4vh, 14px) clamp(24px, 2.8vw, 36px);
+  background-color: var(--terracotta);
+  border: 1px solid var(--terracotta-border);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 1.4vh, 0.98rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+
+.btn-primary-terracotta:hover,
+.btn-primary-terracotta:focus-visible {
+  background-color: var(--terracotta-hover);
+  border-color: var(--gold-bright);
+}
+
+.btn-primary-terracotta:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.btn-secondary-gold:hover,
+.btn-secondary-gold:focus-visible {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--gold-bright);
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   VISTA 2: LECTURA DE DIAPOSITIVAS
+   ========================================================================== */
+.reader-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.6vh, 18px);
+}
+
+.reader-header {
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.slide-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 1.15vh, 0.86rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.slide-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.45vh, 1.82rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  color: var(--gold-bright);
+}
+
+/* Escenario del texto con transición suave */
+.slide-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 2px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--t-text), transform var(--t-text);
+}
+
+.slide-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.slide-stage.is-transitioning {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.slide-body {
+  width: 100%;
+  max-width: 34ch;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: calc(clamp(1.06rem, 2.35vh, 1.62rem) * var(--font-scale));
+  line-height: 1.65;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+
+.slide-body p {
+  margin: 0;
+}
+
+/* Lectura de oraciones y consideraciones en prosa justificada tipo libro (sin cortar palabras) */
+.slide-body.is-prose {
+  max-width: 54ch;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
+  font-size: calc(clamp(0.95rem, 2.02vh, 1.38rem) * var(--font-scale));
+  line-height: 1.62;
+}
+
+.slide-body.is-prose p + p {
+  margin-top: 0.72em;
+}
+
+/* Formato poético para las estrofas de Los Gozos */
+.slide-body.is-verse {
+  max-width: 36ch;
+  font-size: calc(clamp(1.08rem, 2.45vh, 1.68rem) * var(--font-scale));
+  line-height: 1.62;
+}
+
+.verse-line {
+  display: block;
+}
+
+.slide-body.is-closing {
+  max-width: 30ch;
+  font-size: calc(clamp(1.14rem, 2.55vh, 1.74rem) * var(--font-scale));
+  color: var(--cream);
+}
+
+/* Nota litúrgica discreta (Avemarías, Glorias, Padre Nuestro) */
+.slide-note {
+  margin: clamp(14px, 2.2vh, 24px) auto 0;
+  padding-top: clamp(8px, 1.2vh, 14px);
+  border-top: 1px solid var(--gold-dim);
+  max-width: 34ch;
+  font-size: calc(clamp(0.84rem, 1.5vh, 1.05rem) * var(--font-scale));
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.closing-actions {
+  margin-top: clamp(18px, 3vh, 30px);
+  display: flex;
+  justify-content: center;
+}
+
+/* Coro fijo en la parte inferior durante Los Gozos */
+.gozos-chorus {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 44ch;
+  margin: 0 auto;
+  padding: clamp(10px, 1.5vh, 16px) clamp(14px, 2vw, 22px);
+  text-align: center;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+  background-color: rgba(19, 42, 62, 0.72);
+}
+
+.chorus-intro {
+  margin: 0 0 3px;
+  font-family: var(--font-body);
+  font-size: calc(clamp(0.82rem, 1.4vh, 0.98rem) * var(--font-scale));
+  font-style: italic;
+  color: var(--cream-soft);
+}
+
+.chorus-main {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(clamp(0.96rem, 1.9vh, 1.32rem) * var(--font-scale));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   CONTROLES INFERIORES DE NAVEGACIÓN Y BARRA DE PROGRESO
+   ========================================================================== */
+.reader-footer {
+  position: absolute;
+  left: clamp(24px, 3.2vw, 42px);
+  right: clamp(24px, 3.2vw, 42px);
+  bottom: clamp(22px, 2.9vh, 34px);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.nav-btn {
+  pointer-events: auto;
+  min-width: 112px;
+  min-height: 50px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--gold-dim);
+  background-color: rgba(15, 35, 52, 0.85);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.34;
+  transition: opacity var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.nav-btn:hover:not(:disabled),
+.nav-btn:focus-visible:not(:disabled),
+.nav-btn:active:not(:disabled),
+.reading-panel.controls-awake .nav-btn:not(:disabled) {
+  opacity: 0.94;
+}
+
+.nav-btn:hover:not(:disabled),
+.nav-btn:active:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--gold-bright);
+  color: var(--cream);
+}
+
+.nav-btn:disabled {
+  opacity: 0.12;
+  cursor: default;
+}
+
+.progress-meta {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.66rem, 1.15vh, 0.82rem);
+  letter-spacing: 0.08em;
+  color: var(--cream-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+
+/* Línea muy fina de progreso en dorado mate */
+.progress-track {
+  position: absolute;
+  left: clamp(20px, 2.6vw, 30px);
+  right: clamp(20px, 2.6vw, 30px);
+  bottom: clamp(13px, 1.9vh, 22px);
+  height: 2px;
+  z-index: 9;
+  background-color: var(--gold-faint);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--gold);
+  transition: width 320ms ease;
+}
+
+/* ==========================================================================
+   CAJÓN / OVERLAY DE ÍNDICE SOBRE EL PANEL DERECHO
+   ========================================================================== */
+.index-drawer {
+  position: absolute;
+  inset: clamp(14px, 2vh, 24px);
+  z-index: 25;
+  background-color: var(--bg-drawer);
+  border: 1px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  animation: drawerFadeIn 200ms ease;
+}
+
+@keyframes drawerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vh, 32px) clamp(22px, 3vw, 36px);
+  gap: clamp(12px, 2vh, 20px);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gold-dim);
+}
+
+.drawer-eyebrow {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vh, 1.48rem);
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.drawer-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.drawer-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gold-faint);
+  color: var(--cream);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.drawer-item:hover,
+.drawer-item:focus-visible {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--gold);
+}
+
+.drawer-item.is-current {
+  background-color: #1A3A54;
+  border-color: var(--gold-bright);
+}
+
+.drawer-item-title {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.65vh, 1.08rem);
+  color: var(--cream);
+}
+
+.drawer-item.is-current .drawer-item-title {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.drawer-item-meta {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.drawer-footer {
+  flex: 0 0 auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--gold-dim);
+}
+
+/* ==========================================================================
+   AJUSTES RESPONSIVOS (TABLETS COMPACTAS Y FALLBACK VERTICAL DE EMERGENCIA)
+   ========================================================================== */
+@media (max-width: 960px) and (orientation: landscape) {
+  .nav-btn {
+    min-width: 56px;
+    padding: 10px 12px;
+  }
+
+  .nav-btn-label {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 760px) {
+  .app-shell {
+    grid-template-columns: 100%;
+    grid-template-rows: 36% 64%;
+  }
+
+  .stage-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--gold-dim);
+  }
+
+  .stage-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 23, 36, 0.1) 0%,
+      rgba(9, 23, 36, 0) 75%,
+      rgba(15, 35, 52, 0.55) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-layer,
+  .slide-stage,
+  .progress-fill {
+    transition-duration: 0.01ms !important;
+  }
+
+  .stage-placeholder .star-core,
+  .stage-placeholder .star-halo,
+  .stage-placeholder .twinkle-a,
+  .stage-placeholder .twinkle-b,
+  .stage-placeholder .twinkle-c {
+    animation: none !important;
+  }
+}

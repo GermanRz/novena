@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Novena de Aguinaldos">
+  <defs>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#EAD086" stop-opacity="0.34" />
+      <stop offset="45%" stop-color="#D9B96E" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0F2334" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#0F2334" />
+  <circle cx="256" cy="256" r="210" fill="url(#starGlow)" />
+
+  <!-- Marco doble dorado mate -->
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#D9B96E" stroke-width="3" opacity="0.82" />
+  <rect x="44" y="44" width="424" height="424" fill="none" stroke="#D9B96E" stroke-width="1.25" opacity="0.55" />
+
+  <!-- Esquinas ornamentales -->
+  <g fill="#D9B96E" opacity="0.8">
+    <polygon points="44,34 48,44 58,48 48,52 44,62 40,52 30,48 40,44" />
+    <polygon points="468,34 472,44 482,48 472,52 468,62 464,52 454,48 464,44" />
+    <polygon points="44,450 48,460 58,464 48,468 44,478 40,468 30,464 40,460" />
+    <polygon points="468,450 472,460 482,464 472,468 468,478 464,468 454,464 464,460" />
+  </g>
+
+  <!-- Halo sutil concéntrico -->
+  <circle cx="256" cy="256" r="144" fill="none" stroke="#D9B96E" stroke-width="1" stroke-dasharray="3 7" opacity="0.45" />
+
+  <!-- Estrella de Belén clásica de 8 puntas -->
+  <!-- Rayos diagonales secundarios -->
+  <polygon points="256,142 280,232 370,256 280,280 256,370 232,280 142,256 232,232"
+           fill="#D9B96E" opacity="0.78" transform="rotate(45 256 256)" />
+  <!-- Rayos cardinales principales -->
+  <polygon points="256,74 282,230 438,256 282,282 256,438 230,282 74,256 230,230"
+           fill="#EAD086" />
+  <!-- Centro tallado papercut -->
+  <polygon points="256,222 268,244 290,256 268,268 256,290 244,268 222,256 244,244"
+           fill="#0F2334" />
+  <circle cx="256" cy="256" r="9" fill="#F7F0E2" />
+</svg>

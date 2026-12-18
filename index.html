@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es" data-font-size="3" data-image-fit="contain">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F2334">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Aplicación interactiva offline para rezar y proyectar la Novena de Aguinaldos tradicional en formato horizontal 16:9.">
+
+  <title>Novena de Aguinaldos</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/icon-novena.svg">
+  <link rel="apple-touch-icon" href="./assets/img/icon-novena.svg">
+
+  <!-- Tipografía editorial opcional (funciona 100 % offline con fallback serif elegante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="app-shell" id="appShell" data-view="home">
+    <!-- ======================================================
+         MITAD IZQUIERDA (50%): ESCENARIO MULTIMEDIA INTELIGENTE
+         ====================================================== -->
+    <section class="stage-panel" id="stagePanel" aria-label="Escenario visual">
+      <div class="stage-viewport">
+        <div class="stage-layer is-active" id="stageLayerA" aria-hidden="true"></div>
+        <div class="stage-layer" id="stageLayerB" aria-hidden="true"></div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Marco ornamental SVG inline idéntico al panel derecho -->
+      <div class="ornamental-frame stage-frame" aria-hidden="true">
+        <div class="frame-border-outer"></div>
+        <div class="frame-border-inner"></div>
+
+        <!-- Esquina superior izquierda -->
+        <svg class="corner-ornament corner-tl" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+
+        <!-- Esquina superior derecha -->
+        <svg class="corner-ornament corner-tr" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+
+        <!-- Esquina inferior izquierda -->
+        <svg class="corner-ornament corner-bl" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+
+        <!-- Esquina inferior derecha -->
+        <svg class="corner-ornament corner-br" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         MITAD DERECHA (50%): PANEL DE LECTURA Y NAVEGACIÓN
+         ====================================================== -->
+    <section class="reading-panel" id="readingPanel" aria-label="Lectura y navegación">
+      <!-- Marco ornamental SVG inline (doble filete dorado + esquinas de olivo y estrella de 8 puntas) -->
+      <div class="ornamental-frame" aria-hidden="true">
+        <div class="frame-border-outer"></div>
+        <div class="frame-border-inner"></div>
+
+        <!-- Esquina superior izquierda -->
+        <svg class="corner-ornament corner-tl" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Estrella clásica de 8 puntas -->
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <!-- Rama fina de olivo horizontal -->
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <!-- Rama fina de olivo vertical -->
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+
+        <!-- Esquina superior derecha -->
+        <svg class="corner-ornament corner-tr" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+
+        <!-- Esquina inferior izquierda -->
+        <svg class="corner-ornament corner-bl" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+
+        <!-- Esquina inferior derecha -->
+        <svg class="corner-ornament corner-br" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,6 20.4,15.6 30,18 20.4,20.4 18,30 15.6,20.4 6,18 15.6,15.6" fill="#EAD086" />
+          <polygon points="18,10.5 19.6,16.4 25.5,18 19.6,19.6 18,25.5 16.4,19.6 10.5,18 16.4,16.4" fill="#D9B96E" transform="rotate(45 18 18)" opacity="0.82" />
+          <circle cx="18" cy="18" r="2.2" fill="#0F2334" />
+          <path d="M32 18 C46 18, 62 15, 86 18" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M44 17 C47 11, 53 10, 56 14 C52 17, 47 17.5, 44 17 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M55 18 C59 23, 65 23, 68 19 C64 17, 59 17.5, 55 18 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M68 17 C71 12, 76 12, 79 15 C75 17, 71 17.5, 68 17 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="51" cy="20.5" r="1.4" fill="#EAD086" opacity="0.7" />
+          <path d="M18 32 C18 46, 15 62, 18 86" stroke="#D9B96E" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <path d="M17 44 C11 47, 10 53, 14 56 C17 52, 17.5 47, 17 44 Z" fill="#D9B96E" opacity="0.72" />
+          <path d="M18 55 C23 59, 23 65, 19 68 C17 64, 17.5 59, 18 55 Z" fill="#D9B96E" opacity="0.65" />
+          <path d="M17 68 C12 71, 12 76, 15 79 C17 75, 17.5 71, 17 68 Z" fill="#D9B96E" opacity="0.6" />
+          <circle cx="20.5" cy="51" r="1.4" fill="#EAD086" opacity="0.7" />
+        </svg>
+      </div>
+
+      <!-- Barra de herramientas discreta (esquina superior derecha) -->
+      <header class="toolbar" aria-label="Herramientas de lectura">
+        <button type="button" class="tool-btn" id="btnHome" title="Volver al inicio" aria-label="Volver al inicio" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5.5 9.5V20h13V9.5" />
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn" id="btnIndex" title="Índice del día (Esc)" aria-label="Abrir índice del día" aria-expanded="false" aria-controls="indexDrawer" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="14" y2="17" />
+          </svg>
+        </button>
+
+        <div class="tool-group" role="group" aria-label="Tamaño de letra">
+          <button type="button" class="tool-btn tool-btn-text" id="btnFontDec" title="Reducir tamaño de letra" aria-label="Reducir tamaño de letra">A-</button>
+          <button type="button" class="tool-btn tool-btn-text" id="btnFontInc" title="Aumentar tamaño de letra" aria-label="Aumentar tamaño de letra">A+</button>
+        </div>
+
+        <button type="button" class="tool-btn" id="btnImageFit" title="Imagen: Completa verticalmente (pulsar para ancho completo, tecla I)" aria-label="Cambiar encuadre de imagen: completa verticalmente o ancho completo">
+          <!-- Icono visible en modo 'contain' (ofrece expandir a ancho completo) -->
+          <svg class="icon-fit-cover" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="1" />
+            <polyline points="7 9 4 12 7 15" />
+            <polyline points="17 9 20 12 17 15" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+          </svg>
+          <!-- Icono visible en modo 'cover' (ofrece ajustar completa verticalmente) -->
+          <svg class="icon-fit-contain" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="1" opacity="0.45" />
+            <rect x="8" y="4" width="8" height="16" rx="0.5" />
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn" id="btnFullscreen" title="Pantalla completa (F)" aria-label="Alternar pantalla completa">
+          <svg class="icon-fs-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <svg class="icon-fs-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20" />
+            <polyline points="20 10 14 10 14 4" />
+            <line x1="14" y1="10" x2="21" y2="3" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Área central de contenido -->
+      <div class="panel-content" id="panelContent">
+        <!-- VISTA 1: PORTADA / SELECTOR DE DÍA -->
+        <section class="home-view" id="homeView" aria-label="Selector de día">
+          <div class="home-header">
+            <p class="home-eyebrow">Tradición navideña</p>
+            <h1 class="home-title">Novena de Aguinaldos</h1>
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                <polygon points="12,1 14,10 23,12 14,14 12,23 10,14 1,12 10,10" fill="#EAD086" />
+                <polygon points="12,5 13.3,10.7 19,12 13.3,13.3 12,19 10.7,13.3 5,12 10.7,10.7" fill="#D9B96E" transform="rotate(45 12 12)" opacity="0.8" />
+              </svg>
+              <span class="divider-line"></span>
+            </div>
+            <p class="home-subtitle">Elige el día de la novena · 16 al 24 de diciembre</p>
+          </div>
+
+          <div class="days-grid" id="daysGrid" role="group" aria-label="Días de la Novena del 1 al 9">
+            <!-- Generado dinámicamente por js/app.js desde NOVENA_DATA.dias -->
+          </div>
+
+          <div class="home-footer">
+            <button type="button" class="btn-primary-terracotta" id="btnDailyPrayers">
+              Ir a las oraciones diarias
+            </button>
+          </div>
+        </section>
+
+        <!-- VISTA 2: LECTURA DE DIAPOSITIVAS -->
+        <article class="reader-view" id="readerView" hidden aria-live="polite">
+          <div class="reader-header" id="readerHeader">
+            <p class="slide-kicker" id="slideKicker"></p>
+            <h2 class="slide-title" id="slideTitle"></h2>
+            <div class="ornament-divider ornament-divider-compact" aria-hidden="true">
+              <span class="divider-line"></span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none">
+                <polygon points="12,2 14,10 22,12 14,14 12,22 10,14 2,12 10,10" fill="#D9B96E" />
+              </svg>
+              <span class="divider-line"></span>
+            </div>
+          </div>
+
+          <div class="slide-stage" id="slideStage">
+            <div class="slide-body" id="slideBody"></div>
+            <p class="slide-note" id="slideNote" hidden></p>
+            <div class="closing-actions" id="closingActions" hidden>
+              <button type="button" class="btn-primary-terracotta" id="btnReturnHome">
+                Volver al inicio
+              </button>
+            </div>
+          </div>
+
+          <!-- Coro fijo en la parte inferior durante Los Gozos -->
+          <aside class="gozos-chorus" id="gozosChorus" hidden aria-label="Coro de los Gozos">
+            <p class="chorus-intro" id="chorusIntro"></p>
+            <p class="chorus-main" id="chorusMain"></p>
+          </aside>
+        </article>
+      </div>
+
+      <!-- Controles inferiores de navegación y progreso -->
+      <footer class="reader-footer" id="readerFooter" hidden>
+        <button type="button" class="nav-btn nav-prev" id="btnPrev" aria-label="Diapositiva anterior">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span class="nav-btn-label">Anterior</span>
+        </button>
+
+        <div class="progress-meta" id="progressLabel" aria-live="off"></div>
+
+        <button type="button" class="nav-btn nav-next" id="btnNext" aria-label="Diapositiva siguiente">
+          <span class="nav-btn-label">Siguiente</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </footer>
+
+      <!-- Línea fina de progreso dorada -->
+      <div class="progress-track" id="progressTrack" hidden aria-hidden="true">
+        <div class="progress-fill" id="progressBarFill"></div>
+      </div>
+
+      <!-- Cajón / Overlay de Índice sobre el panel derecho -->
+      <aside class="index-drawer" id="indexDrawer" hidden aria-label="Índice de secciones del día" role="dialog" aria-modal="true">
+        <div class="drawer-inner">
+          <div class="drawer-header">
+            <div>
+              <p class="drawer-eyebrow" id="drawerDayLabel">Índice</p>
+              <h3 class="drawer-title">Secciones del día</h3>
+            </div>
+            <button type="button" class="tool-btn drawer-close" id="btnCloseIndex" aria-label="Cerrar índice">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <nav class="drawer-list" id="indexList" aria-label="Saltar a sección">
+            <!-- Generado dinámicamente por js/app.js -->
+          </nav>
+
+          <div class="drawer-footer">
+            <button type="button" class="btn-secondary-gold" id="btnDrawerHome">
+              Volver al selector de días
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./js/novena-data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
