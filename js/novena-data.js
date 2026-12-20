@@ -555,12 +555,173 @@
     note: 'Villancicos y compartir en familia.'
   };
 
+  /**
+   * Versión Bíblica / Narrativa de las consideraciones (Días 1 al 9).
+   * Alineada escena por escena con las ilustraciones y animaciones de `assets/img/` y `assets/video/`.
+   * Mantiene la misma estructura editorial en párrafos justificados sin guiones.
+   */
+  const diasBiblica = [
+    {
+      day: 1,
+      dateLabel: '16 Dic',
+      dateFull: '16 de diciembre',
+      shortTitle: 'Día 1',
+      title: 'Día Primero · La promesa del Redentor',
+      mediaKey: 'dia-1',
+      pages: [
+        {
+          paragraphs: [
+            'Desde antes de la creación del mundo, Dios pensó en nosotros con amor infinito. Aunque el pecado trajo sombras y distancia, el Señor no abandonó a la humanidad: prometió enviar un Salvador que devolviera la esperanza a la tierra. Como la estrella que rasga la noche y derrama su luz sobre el humilde pesebre de Belén, así brilló la promesa divina a lo largo de los siglos, guiando a un pueblo que aguardaba con fe al Mesías anunciado por los profetas.',
+            'En este primer día de la novena, dispongamos nuestro corazón en silencio para recibir esa misma luz. Pidamos al Niño Jesús que ilumine los rincones de nuestra vida y de nuestra familia que necesitan paz, reconciliación y consuelo, y preparemos con humildad el pesebre interior de nuestra alma para acoger su venida.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 2,
+      dateLabel: '17 Dic',
+      dateFull: '17 de diciembre',
+      shortTitle: 'Día 2',
+      title: 'Día Segundo · La Anunciación a María',
+      mediaKey: 'dia-2',
+      pages: [
+        {
+          paragraphs: [
+            'En el pequeño pueblo de Nazaret, Dios envió al arcángel Gabriel a visitar a una joven humilde y llena de gracia llamada María. «Alégrate, llena de gracia, el Señor está contigo», le saludó el mensajero celestial, anunciándole que había sido elegida para ser la Madre del Hijo de Dios. Ante un misterio tan grande, María escuchó con serenidad y respondió con un «sí» generoso y valiente: «He aquí la esclava del Señor; hágase en mí según tu palabra» (Lucas 1, 26-38).',
+            'En ese instante silencioso, el Verbo eterno se hizo carne y comenzó a habitar entre nosotros. Aprendamos de la Virgen María a escuchar la voz de Dios en lo cotidiano, a confiar cuando no comprendemos todo y a responder con humildad y disponibilidad a lo que el Señor nos pide.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 3,
+      dateLabel: '18 Dic',
+      dateFull: '18 de diciembre',
+      shortTitle: 'Día 3',
+      title: 'Día Tercero · La Visitación a Santa Isabel',
+      mediaKey: 'dia-3',
+      pages: [
+        {
+          paragraphs: [
+            'Apenas recibió el anuncio del ángel, María no se encerró en sí misma: salió apresurada por las montañas de Judea para acompañar y servir a su prima Isabel, que en su ancianidad también esperaba un hijo por obra de Dios. Al oír el saludo de María, el niño saltó de gozo en el seno de Isabel, y la casa entera se llenó de alegría y alabanza al Señor (Lucas 1, 39-56).',
+            'Aquel abrazo entre las dos madres nos recuerda que quien lleva a Jesús en su corazón siempre busca salir al encuentro de los demás. En esta Navidad, que nuestra fe se traduzca en cercanía, palabras amables y gestos concretos de servicio hacia quienes nos rodean, especialmente hacia quienes más necesitan compañía y aliento.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 4,
+      dateLabel: '19 Dic',
+      dateFull: '19 de diciembre',
+      shortTitle: 'Día 4',
+      title: 'Día Cuarto · El sueño de San José',
+      mediaKey: 'dia-4',
+      pages: [
+        {
+          paragraphs: [
+            'En la quietud de la noche, mientras José descansaba en su taller de carpintería con el corazón lleno de preguntas, un ángel del Señor se le apareció en sueños y le dijo: «José, hijo de David, no temas recibir a María, tu esposa, porque lo que en ella ha sido concebido es obra del Espíritu Santo». Al despertar, José no dudó ni puso condiciones: obedeció en silencio, cuidó de María y asumió con amor la misión de ser padre en la tierra para Jesús (Mateo 1, 18-25).',
+            'La fe de San José es firme, callada y protectora. Pidámosle hoy que nos enseñe a vencer nuestros temores con confianza en Dios, a proteger la unión de nuestro hogar y a cumplir con fidelidad y sencillez nuestras responsabilidades de cada día.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 5,
+      dateLabel: '20 Dic',
+      dateFull: '20 de diciembre',
+      shortTitle: 'Día 5',
+      title: 'Día Quinto · Preparación del viaje en Nazaret',
+      mediaKey: 'dia-5',
+      pages: [
+        {
+          paragraphs: [
+            'Por aquellos días salió un decreto del emperador Augusto ordenando que todos se empadronaran en la ciudad de sus antepasados. Aunque el momento del nacimiento estaba cerca, María y José acataron la orden con paz y prepararon lo indispensable en la puerta de su sencilla casa de Nazaret: unas mantas, algo de alimento y el humilde burrito que habría de llevar a la Madre del Salvador.',
+            'Sin lujos ni quejas, emprendieron un camino exigente sabiendo que la mano de la Providencia guiaba sus pasos hacia Belén, donde los profetas habían anunciado que nacería el Mesías. Así también nosotros preparemos nuestro corazón con sencillez, desprendiéndonos de lo innecesario para caminar ligeros y alegres hacia el encuentro con el Niño Dios.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 6,
+      dateLabel: '21 Dic',
+      dateFull: '21 de diciembre',
+      shortTitle: 'Día 6',
+      title: 'Día Sexto · El camino hacia Belén',
+      mediaKey: 'dia-6',
+      pages: [
+        {
+          paragraphs: [
+            'El viaje de Nazaret a Belén fue largo y fatigoso, por senderos pedregosos y noches frías bajo el cielo estrellado. Con ternura incansable, José guiaba el paso del burrito sosteniendo en alto su farol para alumbrar el camino de María, que guardaba en silencio el mayor tesoro del universo. Cada etapa del recorrido era sostenida por el amor, la paciencia y la oración.',
+            'A lo largo de la vida también atravesamos caminos empinados y noches de cansancio. Que la imagen de la Sagrada Familia peregrinando unida nos fortalezca para caminar con esperanza, sostenernos mutuamente en familia y ser luz unos para otros cuando el sendero se hace difícil.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 7,
+      dateLabel: '22 Dic',
+      dateFull: '22 de diciembre',
+      shortTitle: 'Día 7',
+      title: 'Día Séptimo · La búsqueda de posada',
+      mediaKey: 'dia-7',
+      pages: [
+        {
+          paragraphs: [
+            'Al llegar a Belén con la noche encima, el pueblo estaba colmado de viajeros. José llamó con humildad a una puerta tras otra pidiendo un rincón para descansar, pero las respuestas eran siempre negativas: no había lugar para ellos en la posada (Lucas 2, 7). Sin rencor ni amargura, José y María permanecieron en paz, confiando en que Dios abriría el refugio adecuado.',
+            'Cuántas veces también hoy Jesús toca a nuestra puerta en el rostro del pobre, del enfermo, del cansado o del que necesita perdón. Preguntémonos con sinceridad en este día si en nuestro hogar y en nuestro corazón hay un espacio verdadero y generoso para acoger al Niño que viene.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 8,
+      dateLabel: '23 Dic',
+      dateFull: '23 de diciembre',
+      shortTitle: 'Día 8',
+      title: 'Día Octavo · La llegada a la humilde gruta',
+      mediaKey: 'dia-8',
+      pages: [
+        {
+          paragraphs: [
+            'Lejos del bullicio de la ciudad, al pie de la colina, José y María encontraron refugio en una humilde gruta utilizada por los pastores. A la luz tibia del farol, descubrieron un sencillo pesebre lleno de paja y la compañía silenciosa de un manso buey. Allí, donde el mundo no miraba, Dios dispuso el primer palacio para su Hijo amado.',
+            'El Señor no eligió mármoles ni riquezas para entrar en la historia humana: eligió la pobreza, el silencio y la cercanía de los sencillos. Que esta víspera nos ayude a valorar lo verdaderamente esencial: la presencia de Dios, el calor del hogar y la gratitud por las cosas pequeñas que llenan la vida de sentido.'
+          ]
+        }
+      ]
+    },
+    {
+      day: 9,
+      dateLabel: '24 Dic',
+      dateFull: '24 de diciembre',
+      shortTitle: 'Día 9',
+      title: 'Día Noveno · El Nacimiento del Niño Jesús',
+      mediaKey: 'dia-9',
+      pages: [
+        {
+          paragraphs: [
+            'Llegó por fin la noche santa. En el silencio profundo de la gruta, bajo el resplandor de la estrella de Belén, María dio a luz a su Hijo primogénito, lo envolvió en pañales y lo recostó con infinito amor en el pesebre. Junto a ella, José contemplaba en adoración al Niño tan esperado, mientras el buey y el burro acompañaban con su quietud aquel misterio de ternura.',
+            'En los campos vecinos, los ángeles anunciaron la gran alegría: «Hoy les ha nacido un Salvador, que es el Mesías, el Señor» (Lucas 2, 11). Llenos de sencillez, los pastores se acercaron de prisa para adorar al recién nacido y ofrecerle lo mejor que tenían.'
+          ]
+        },
+        {
+          paragraphs: [
+            '¡Oh dulcísimo Niño de Belén! Hoy también nuestra familia se acerca a tu pesebre para adorarte con gratitud. No te ofrecemos oro ni riquezas, sino nuestro corazón abierto, nuestras alegrías, nuestras luchas y el deseo sincero de amarnos mejor.',
+            'Quédate con nosotros no solo en esta Nochebuena, sino todos los días del año: bendice este hogar, protege a nuestros seres queridos y haz que tu paz y tu luz permanezcan vivas siempre en nuestras almas. Amén.'
+          ]
+        }
+      ]
+    }
+  ];
+
   global.NOVENA_DATA = Object.freeze({
     // 'image-first' prioriza assets/img/*.jpg sobre assets/video/*.mp4; cambiar a 'video-first' para priorizar video.
     mediaPriority: 'image-first',
+    // Versión de texto por defecto: 'biblica' (alineada con las 9 imágenes/videos) o 'clasica' (Larrea / Madre María Ignacia).
+    defaultTextVersion: 'biblica',
     media: media,
     oracionTodosLosDias: oracionTodosLosDias,
     dias: dias,
+    diasBiblica: diasBiblica,
     oracionVirgen: oracionVirgen,
     oracionSanJose: oracionSanJose,
     gozos: gozos,

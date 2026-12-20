@@ -388,6 +388,13 @@ html[data-image-fit="cover"] video.stage-media {
   letter-spacing: 0.04em;
 }
 
+.tool-btn-version {
+  padding: 0 11px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
 .tool-btn:hover:not(:disabled),
 .tool-btn:active:not(:disabled) {
   background-color: var(--bg-surface-hover);
@@ -1094,6 +1101,11 @@ html[data-image-fit="cover"] .icon-fit-contain {
     min-width: 34px;
     height: 34px;
     padding: 0 7px;
+  }
+
+  .tool-btn-version {
+    padding: 0 8px;
+    font-size: 0.66rem;
   }
 
   .panel-content {

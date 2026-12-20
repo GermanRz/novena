@@ -15,11 +15,13 @@
   const STORAGE_FONT_KEY = 'novena_font_size';
   const STORAGE_FIT_KEY = 'novena_image_fit';
   const STORAGE_MEDIA_KEY = 'novena_media_mode';
+  const STORAGE_VERSION_KEY = 'novena_text_version';
   const MIN_FONT_SIZE = 1;
   const MAX_FONT_SIZE = 5;
   const DEFAULT_FONT_SIZE = 3;
   const DEFAULT_IMAGE_FIT = 'contain';
   const DEFAULT_MEDIA_MODE = DATA.mediaPriority === 'video-first' ? 'video-first' : 'image-first';
+  const DEFAULT_TEXT_VERSION = DATA.defaultTextVersion === 'clasica' ? 'clasica' : 'biblica';
   const compactMediaQuery = global.matchMedia
     ? global.matchMedia('(max-width: 760px), (max-height: 520px) and (orientation: landscape)')
     : null;
@@ -553,11 +555,20 @@
   /* ========================================================================
      3. ENSAMBLADOR DINÁMICO DE DIAPOSITIVAS (ORDEN TRADICIONAL)
      ======================================================================== */
-  function buildDeck(dayParam) {
+  function getDiasForVersion(version) {
+    if (version === 'biblica' && Array.isArray(DATA.diasBiblica)) {
+      return DATA.diasBiblica;
+    }
+    return DATA.dias;
+  }
+
+  function buildDeck(dayParam, versionOverride) {
+    const version = versionOverride || state.textVersion || DEFAULT_TEXT_VERSION;
+    const diasList = getDiasForVersion(version);
     const isDailyOnly = dayParam === 0 || dayParam === 'diarias';
     const dayObj = isDailyOnly
       ? null
-      : DATA.dias.find(function (d) { return d.day === Number(dayParam); });
+      : diasList.find(function (d) { return d.day === Number(dayParam); });
 
     if (!isDailyOnly && !dayObj) {
       return null;
@@ -676,6 +687,7 @@
     btnIndex: doc.getElementById('btnIndex'),
     btnFontDec: doc.getElementById('btnFontDec'),
     btnFontInc: doc.getElementById('btnFontInc'),
+    btnTextVersion: doc.getElementById('btnTextVersion'),
     btnMediaMode: doc.getElementById('btnMediaMode'),
     btnImageFit: doc.getElementById('btnImageFit'),
     btnFullscreen: doc.getElementById('btnFullscreen'),
@@ -712,6 +724,7 @@
     fontSize: DEFAULT_FONT_SIZE,
     imageFit: DEFAULT_IMAGE_FIT,
     mediaMode: DEFAULT_MEDIA_MODE,
+    textVersion: DEFAULT_TEXT_VERSION,
     indexOpen: false
   };
 
@@ -740,6 +753,7 @@
       fontSize: state.fontSize,
       imageFit: state.imageFit,
       mediaMode: state.mediaMode,
+      textVersion: state.textVersion,
       indexOpen: state.indexOpen
     });
   }
@@ -850,6 +864,59 @@
 
   function toggleMediaMode() {
     setMediaMode(state.mediaMode === 'image-first' ? 'video-first' : 'image-first');
+  }
+
+  /* -------------------- Persistencia de versión de texto (Bíblica / Clásica) -------------------- */
+  function loadSavedTextVersion() {
+    try {
+      const saved = global.localStorage.getItem(STORAGE_VERSION_KEY);
+      if (saved === 'biblica' || saved === 'clasica') {
+        return saved;
+      }
+    } catch (_) { /* noop */ }
+    return DEFAULT_TEXT_VERSION;
+  }
+
+  function setTextVersion(version, skipReload) {
+    const normalized = version === 'clasica' ? 'clasica' : 'biblica';
+    const changed = state.textVersion !== normalized;
+    state.textVersion = normalized;
+    doc.documentElement.setAttribute('data-text-version', normalized);
+
+    if (els.btnTextVersion) {
+      const isBiblica = normalized === 'biblica';
+      els.btnTextVersion.textContent = isBiblica ? 'Bíblica' : 'Clásica';
+      const label = isBiblica
+        ? 'Versión de las consideraciones: Bíblica (pulsar para Clásica, tecla T)'
+        : 'Versión de las consideraciones: Clásica (pulsar para Bíblica, tecla T)';
+      els.btnTextVersion.title = label;
+      els.btnTextVersion.setAttribute('aria-label', label);
+      els.btnTextVersion.setAttribute('aria-pressed', String(!isBiblica));
+    }
+
+    try {
+      global.localStorage.setItem(STORAGE_VERSION_KEY, normalized);
+    } catch (_) { /* noop */ }
+
+    if (!skipReload && changed && state.view === 'reader' && state.deck) {
+      const currentSlide = state.deck.slides[state.slideIndex];
+      const currentSectionId = currentSlide ? currentSlide.sectionId : null;
+      const newDeck = buildDeck(state.day, normalized);
+      if (newDeck) {
+        state.deck = newDeck;
+        const matched = currentSectionId
+          ? newDeck.sections.find(function (s) { return s.id === currentSectionId; })
+          : null;
+        state.slideIndex = matched ? matched.startIndex : 0;
+        renderCurrentSlide(true);
+      }
+    }
+
+    emitStateChange();
+  }
+
+  function toggleTextVersion() {
+    setTextVersion(state.textVersion === 'biblica' ? 'clasica' : 'biblica');
   }
 
   /* -------------------- Renderizado de portada 3 × 3 -------------------- */
@@ -1194,6 +1261,13 @@
       wakeControls();
     });
 
+    if (els.btnTextVersion) {
+      els.btnTextVersion.addEventListener('click', function () {
+        toggleTextVersion();
+        wakeControls();
+      });
+    }
+
     if (els.btnMediaMode) {
       els.btnMediaMode.addEventListener('click', function () {
         toggleMediaMode();
@@ -1280,6 +1354,12 @@
         return;
       }
 
+      if (key === 't' || key === 'T') {
+        e.preventDefault();
+        toggleTextVersion();
+        return;
+      }
+
       if (state.view !== 'reader') return;
 
       if (key === 'Escape') {
@@ -1330,6 +1410,7 @@
     setFontSize(loadSavedFontSize());
     setImageFit(loadSavedImageFit());
     setMediaMode(loadSavedMediaMode(), true);
+    setTextVersion(loadSavedTextVersion(), true);
     bindEvents();
     updateFullscreenUI();
     stage.show('portada');
@@ -1351,6 +1432,8 @@
     toggleImageFit: toggleImageFit,
     setMediaMode: setMediaMode,
     toggleMediaMode: toggleMediaMode,
+    setTextVersion: setTextVersion,
+    toggleTextVersion: toggleTextVersion,
     toggleIndex: toggleIndex,
     toggleFullscreen: toggleFullscreen,
     getState: getStateSnapshot
