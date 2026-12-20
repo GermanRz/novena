@@ -643,7 +643,7 @@
         },
         {
           paragraphs: [
-            'El Evangelio no recoge ni una sola palabra pronunciada por San José, pero sí conserva la fuerza de su respuesta inmediata: al despertar, hizo exactamente lo que el ángel le había mandado. Sin pedir garantías ni seguridades, recibió a María en su casa y aceptó cuidar, proteger y dar un nombre al Hijo de Dios, asumiendo con valentía un papel oculto y exigente.',
+            'El Evangelio no recoge ni una sola palabra pronunciada por San José, pero sí conserva la fuerza de su respuesta inmediata: al despertar, hizo exactamente lo que el ángel le había mandado. Sin pedir garantías ni seguridades, aceptó cuidar, proteger y dar un nombre al Hijo de Dios, asumiendo con valentía un papel oculto y exigente.',
             'En el taller iluminado por una sencilla lámpara, la fe de José enseña que no siempre se nos concede ver de antemano el mapa completo del camino. A menudo basta la luz necesaria para dar el paso siguiente con fidelidad, confiando en que quien llama en medio de la noche también sostiene los pasos de quienes obedecen.'
           ]
         }
@@ -665,7 +665,7 @@
         },
         {
           paragraphs: [
-            'Preparar el viaje significó reunir únicamente lo indispensable: unas mantas para el frío, modestas provisiones para los días de marcha y el fiel burrito que habría de sostener a la Madre del Redentor. Todo en aquella partida hablaba de sobriedad, de desprendimiento y de una profunda confianza en que Dios no abandona a quienes se ponen en marcha bajo su voluntad.',
+            'Preparar el viaje significó reunir únicamente lo indispensable; unas mantas para el frío, modestas provisiones para los días de marcha y el fiel burrito que habría de sostener a la Madre del Redentor. Todo en aquella partida hablaba de sobriedad, de desprendimiento y de una profunda confianza en que Dios no abandona a quienes se ponen en marcha bajo su voluntad.',
             'Al dejar atrás la seguridad del hogar conocido, la Sagrada Familia recuerda que el verdadero creyente vive siempre en actitud de peregrino. Lo esencial no son las comodidades que se quedan en la casa, sino la presencia viva que se lleva en el alma cuando se camina en paz hacia el cumplimiento de la promesa divina.'
           ]
         }
