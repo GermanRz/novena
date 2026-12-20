@@ -558,7 +558,7 @@
   /**
    * Versión Bíblica / Narrativa de las consideraciones (Días 1 al 9).
    * Alineada escena por escena con las ilustraciones y animaciones de `assets/img/` y `assets/video/`.
-   * Mantiene la misma estructura editorial en párrafos justificados sin guiones.
+   * Dos páginas de reflexión profunda para los Días 1 al 8, y tres páginas detalladas para el Día 9.
    */
   const diasBiblica = [
     {
@@ -571,8 +571,14 @@
       pages: [
         {
           paragraphs: [
-            'Desde antes de la creación del mundo, Dios pensó en nosotros con amor infinito. Aunque el pecado trajo sombras y distancia, el Señor no abandonó a la humanidad: prometió enviar un Salvador que devolviera la esperanza a la tierra. Como la estrella que rasga la noche y derrama su luz sobre el humilde pesebre de Belén, así brilló la promesa divina a lo largo de los siglos, guiando a un pueblo que aguardaba con fe al Mesías anunciado por los profetas.',
-            'En este primer día de la novena, dispongamos nuestro corazón en silencio para recibir esa misma luz. Pidamos al Niño Jesús que ilumine los rincones de nuestra vida y de nuestra familia que necesitan paz, reconciliación y consuelo, y preparemos con humildad el pesebre interior de nuestra alma para acoger su venida.'
+            'Antes de que existieran las montañas, los mares o el curso de las estrellas, el Verbo eterno habitaba en la plenitud del seno del Padre. Allí reinaba el amor sin principio ni fin, en una paz que ninguna criatura podría abarcar. Sin embargo, cuando la humanidad se alejó de su Creador y conoció la sombra de la desobediencia, el corazón de Dios no se cerró ni se volvió indiferente: desde el primer instante brotó la promesa de un Salvador que habría de rescatar lo perdido.',
+            'A lo largo de los siglos, esa promesa atravesó la historia de Israel como una lámpara encendida en medio de la noche. Los profetas la anunciaron en tiempos de destierro, los justos la guardaron en silencio y los humildes la esperaron como el amanecer después de una larga vigilia. Nada podía frustrar el designio de la misericordia divina.'
+          ]
+        },
+        {
+          paragraphs: [
+            'Como el resplandor de la estrella que desciende sobre la oscuridad del campo y señala un humilde pesebre en Belén, la llegada del Mesías no irrumpe con estruendo ni soberbia, sino con una luz serena que invita a levantar la mirada. Dios decide entrar en la historia humana haciéndose pequeño, cercano y vulnerable, para que nadie tenga miedo de acercarse a Él.',
+            'Comenzar esta novena es detener el paso en medio del ruido de diciembre y contemplar ese misterio antiguo y siempre nuevo. Así como la noche esperaba el rayo que la iluminaría por completo, también la historia de cada hombre y cada mujer aguarda la presencia de Aquel que trae la verdadera esperanza.'
           ]
         }
       ]
@@ -587,8 +593,14 @@
       pages: [
         {
           paragraphs: [
-            'En el pequeño pueblo de Nazaret, Dios envió al arcángel Gabriel a visitar a una joven humilde y llena de gracia llamada María. «Alégrate, llena de gracia, el Señor está contigo», le saludó el mensajero celestial, anunciándole que había sido elegida para ser la Madre del Hijo de Dios. Ante un misterio tan grande, María escuchó con serenidad y respondió con un «sí» generoso y valiente: «He aquí la esclava del Señor; hágase en mí según tu palabra» (Lucas 1, 26-38).',
-            'En ese instante silencioso, el Verbo eterno se hizo carne y comenzó a habitar entre nosotros. Aprendamos de la Virgen María a escuchar la voz de Dios en lo cotidiano, a confiar cuando no comprendemos todo y a responder con humildad y disponibilidad a lo que el Señor nos pide.'
+            'Llegada la plenitud de los tiempos, Dios no envió a su mensajero a los palacios de los poderosos ni a las plazas ruidosas de las grandes ciudades, sino a una aldea discreta de Galilea llamada Nazaret. Allí vivía una joven sencilla, María, cuya grandeza no estaba en lo que el mundo admiraba, sino en la transparencia de su corazón y en la profundidad de su oración silenciosa.',
+            'Al entrar en su morada, el arcángel San Gabriel la saludó con palabras que jamás se habían escuchado en la tierra: «Alégrate, llena de gracia, el Señor está contigo». Le anunció que había hallado favor ante Dios y que concebiría al Hijo del Altísimo, cuyo reino no tendría fin (Lucas 1, 26-38). El cielo entero quedó en silencio aguardando la respuesta libre de aquella criatura.'
+          ]
+        },
+        {
+          paragraphs: [
+            'María no comprendía todos los caminos que aquel anuncio abría delante de ella; sabía que su vida cambiaría por completo y que no faltarían pruebas ni incomprensiones. Aun así, en su corazón no venció el temor, sino la confianza absoluta en el poder de quien la llamaba. Pronunció entonces las palabras que transformaron la historia de la salvación: «He aquí la esclava del Señor; hágase en mí según tu palabra».',
+            'En ese instante, sin ruido ni espectáculo visible para el mundo, el Verbo eterno tomó carne humana y comenzó a latir bajo el corazón de su Madre. La humildad de María se convirtió en el puente por el cual la eternidad entró en el tiempo, recordándonos que las obras más grandes de Dios siempre florecen en el terreno del silencio y la docilidad.'
           ]
         }
       ]
@@ -603,8 +615,14 @@
       pages: [
         {
           paragraphs: [
-            'Apenas recibió el anuncio del ángel, María no se encerró en sí misma: salió apresurada por las montañas de Judea para acompañar y servir a su prima Isabel, que en su ancianidad también esperaba un hijo por obra de Dios. Al oír el saludo de María, el niño saltó de gozo en el seno de Isabel, y la casa entera se llenó de alegría y alabanza al Señor (Lucas 1, 39-56).',
-            'Aquel abrazo entre las dos madres nos recuerda que quien lleva a Jesús en su corazón siempre busca salir al encuentro de los demás. En esta Navidad, que nuestra fe se traduzca en cercanía, palabras amables y gestos concretos de servicio hacia quienes nos rodean, especialmente hacia quienes más necesitan compañía y aliento.'
+            'Quien verdaderamente acoge a Dios en su interior no puede quedarse encerrado en sí mismo. Apenas pronunció su «sí» en Nazaret, María comprendió que la gracia recibida tenía un rostro concreto: su prima Isabel, ya entrada en años, esperaba también un hijo por obra del Señor. Sin detenerse en la distancia ni en el esfuerzo de atravesar las montañas de Judea, la Virgen se puso en camino con prontitud y alegría.',
+            'Cuando el saludo de María resonó en la casa de Zacarías e Isabel, el niño saltó de gozo en el seno materno y toda la estancia se llenó del Espíritu Santo (Lucas 1, 39-56). No hicieron falta grandes discursos: bastó la presencia de Jesús escondido en María para despertar la alabanza y el asombro.'
+          ]
+        },
+        {
+          paragraphs: [
+            'Aquel abrazo entre las dos madres es una de las escenas más luminosas del Evangelio. Isabel reconoce con humildad la grandeza de quien viene a visitarla y la llama bendita entre todas las mujeres; María, sin atribuirse nada para sí, eleva su cántico de gratitud proclamando que el Todopoderoso ha hecho obras grandes en su pequeñez y que su misericordia se extiende de generación en generación.',
+            'Durante tres meses la Virgen permaneció al servicio de su prima, realizando las tareas sencillas del hogar con la misma serenidad con que llevaba en su seno al Creador del universo. La Visitación revela que la santidad no huye de la vida cotidiana, sino que convierte cada encuentro y cada gesto de caridad en un reflejo de la ternura de Dios.'
           ]
         }
       ]
@@ -619,8 +637,14 @@
       pages: [
         {
           paragraphs: [
-            'En la quietud de la noche, mientras José descansaba en su taller de carpintería con el corazón lleno de preguntas, un ángel del Señor se le apareció en sueños y le dijo: «José, hijo de David, no temas recibir a María, tu esposa, porque lo que en ella ha sido concebido es obra del Espíritu Santo». Al despertar, José no dudó ni puso condiciones: obedeció en silencio, cuidó de María y asumió con amor la misión de ser padre en la tierra para Jesús (Mateo 1, 18-25).',
-            'La fe de San José es firme, callada y protectora. Pidámosle hoy que nos enseñe a vencer nuestros temores con confianza en Dios, a proteger la unión de nuestro hogar y a cumplir con fidelidad y sencillez nuestras responsabilidades de cada día.'
+            'En la historia de la salvación existen silencios tan elocuentes como las palabras. Uno de ellos es el silencio de José, el carpintero de Nazaret, hombre justo y recto que se encontró ante un misterio que superaba toda explicación humana. Al conocer la maternidad de María, el dolor y la perplejidad invadieron su espíritu; sin embargo, no reaccionó con dureza ni juicio, sino que buscó en el recogimiento la decisión más noble y respetuosa.',
+            'Fue en la quietud de la noche, mientras descansaba en su taller rodeado de madera y herramientas cotidianas, cuando Dios habló a su corazón. Un ángel del Señor se le apareció en sueños y despejó sus temores: «José, hijo de David, no temas recibir a María, tu esposa, porque lo que en ella ha sido concebido es obra del Espíritu Santo» (Mateo 1, 18-25).'
+          ]
+        },
+        {
+          paragraphs: [
+            'El Evangelio no recoge ni una sola palabra pronunciada por San José, pero sí conserva la fuerza de su respuesta inmediata: al despertar, hizo exactamente lo que el ángel le había mandado. Sin pedir garantías ni seguridades, recibió a María en su casa y aceptó cuidar, proteger y dar un nombre al Hijo de Dios, asumiendo con valentía un papel oculto y exigente.',
+            'En el taller iluminado por una sencilla lámpara, la fe de José enseña que no siempre se nos concede ver de antemano el mapa completo del camino. A menudo basta la luz necesaria para dar el paso siguiente con fidelidad, confiando en que quien llama en medio de la noche también sostiene los pasos de quienes obedecen.'
           ]
         }
       ]
@@ -635,8 +659,14 @@
       pages: [
         {
           paragraphs: [
-            'Por aquellos días salió un decreto del emperador Augusto ordenando que todos se empadronaran en la ciudad de sus antepasados. Aunque el momento del nacimiento estaba cerca, María y José acataron la orden con paz y prepararon lo indispensable en la puerta de su sencilla casa de Nazaret: unas mantas, algo de alimento y el humilde burrito que habría de llevar a la Madre del Salvador.',
-            'Sin lujos ni quejas, emprendieron un camino exigente sabiendo que la mano de la Providencia guiaba sus pasos hacia Belén, donde los profetas habían anunciado que nacería el Mesías. Así también nosotros preparemos nuestro corazón con sencillez, desprendiéndonos de lo innecesario para caminar ligeros y alegres hacia el encuentro con el Niño Dios.'
+            'Corría el tiempo de espera cuando salió un decreto del emperador César Augusto ordenando empadronar a todos los habitantes del Imperio en la ciudad de su origen. A los ojos del mundo, aquella medida no era más que una decisión política tomada en un palacio lejano de Roma. Sin embargo, la Providencia divina sabía servirse incluso de los mandatos humanos para cumplir lo anunciado por los profetas siglos atrás: el Mesías había de nacer en Belén de Judá, ciudad de David.',
+            'En la puerta de su humilde vivienda de Nazaret, María y José acataron con serenidad aquella orden que alteraba sus planes. Aunque la hora del nacimiento estaba próxima y la estación era inclemente, no hubo reproches ni desesperación en sus corazones.'
+          ]
+        },
+        {
+          paragraphs: [
+            'Preparar el viaje significó reunir únicamente lo indispensable: unas mantas para el frío, modestas provisiones para los días de marcha y el fiel burrito que habría de sostener a la Madre del Redentor. Todo en aquella partida hablaba de sobriedad, de desprendimiento y de una profunda confianza en que Dios no abandona a quienes se ponen en marcha bajo su voluntad.',
+            'Al dejar atrás la seguridad del hogar conocido, la Sagrada Familia recuerda que el verdadero creyente vive siempre en actitud de peregrino. Lo esencial no son las comodidades que se quedan en la casa, sino la presencia viva que se lleva en el alma cuando se camina en paz hacia el cumplimiento de la promesa divina.'
           ]
         }
       ]
@@ -651,8 +681,14 @@
       pages: [
         {
           paragraphs: [
-            'El viaje de Nazaret a Belén fue largo y fatigoso, por senderos pedregosos y noches frías bajo el cielo estrellado. Con ternura incansable, José guiaba el paso del burrito sosteniendo en alto su farol para alumbrar el camino de María, que guardaba en silencio el mayor tesoro del universo. Cada etapa del recorrido era sostenida por el amor, la paciencia y la oración.',
-            'A lo largo de la vida también atravesamos caminos empinados y noches de cansancio. Que la imagen de la Sagrada Familia peregrinando unida nos fortalezca para caminar con esperanza, sostenernos mutuamente en familia y ser luz unos para otros cuando el sendero se hace difícil.'
+            'Entre Nazaret y Belén se extendía un largo trayecto de senderos pedregosos, cuestas pronunciadas y noches heladas. Día tras día, José caminaba al frente marcando el paso con cuidado, atento a cada piedra del camino y sosteniendo en alto el farol que rasgaba la oscuridad del atardecer. A su lado, María avanzaba en silencio sobre el burrito, llevando oculto en su seno al Señor de los cielos y de la tierra.',
+            '¡Qué profundo contraste ofrecía aquella escena! Las colinas de Judea estaban acostumbradas al paso de caravanas ricas y soldados imperiales; nadie imaginaba que, en aquella pareja discreta y cansada, viajaba el Rey esperado por todas las naciones.'
+          ]
+        },
+        {
+          paragraphs: [
+            'El cansancio del camino no quebró la serenidad de sus almas. En cada parada, en cada tramo difícil bajo la luz pálida de la luna y las estrellas, se sostenían mutuamente con ternura y recogimiento. El verdadero viaje no era solamente el que los acercaba a la ciudad de David, sino el itinerario interior de quien sabe esperar con paciencia el momento señalado por Dios.',
+            'Cuando el horizonte de la vida se vuelve empinado y la noche parece prolongarse, la marcha hacia Belén ilumina la verdad más honda del Evangelio: ninguna fatiga recorrida con amor queda sin fruto, y la luz de la fe, aunque sea tan pequeña como la llama de un farol, basta para no perder el rumbo.'
           ]
         }
       ]
@@ -667,8 +703,14 @@
       pages: [
         {
           paragraphs: [
-            'Al llegar a Belén con la noche encima, el pueblo estaba colmado de viajeros. José llamó con humildad a una puerta tras otra pidiendo un rincón para descansar, pero las respuestas eran siempre negativas: no había lugar para ellos en la posada (Lucas 2, 7). Sin rencor ni amargura, José y María permanecieron en paz, confiando en que Dios abriría el refugio adecuado.',
-            'Cuántas veces también hoy Jesús toca a nuestra puerta en el rostro del pobre, del enfermo, del cansado o del que necesita perdón. Preguntémonos con sinceridad en este día si en nuestro hogar y en nuestro corazón hay un espacio verdadero y generoso para acoger al Niño que viene.'
+            'Al caer la noche sobre las calles estrechas de Belén, el bullicio llenaba cada rincón del pueblo. El censo había congregado a multitud de viajeros y las posadas rebosaban de huéspedes. Con el corazón inquieto por el cansancio de María y la inminencia del alumbramiento, José fue llamando con respeto y humildad de puerta en puerta, pidiendo apenas un lugar sencillo donde resguardarse del frío.',
+            'Una tras otra, las puertas permanecieron cerradas. Unos no tenían espacio disponible; otros, absortos en sus propios asuntos y en la prisa de la noche, ni siquiera se detuvieron a mirar con compasión la necesidad de aquellos forasteros. El Evangelio lo resume con una frase serena y desgarradora: «No había sitio para ellos en la posada» (Lucas 2, 7).'
+          ]
+        },
+        {
+          paragraphs: [
+            'Aun ante cada negativa, ni la amargura ni el rencor anidaron en los corazones de José y María. Dios mismo, hecho hombre, experimentaba desde antes de nacer la incomprensión del mundo y la pobreza de quien no tiene dónde reclinar la cabeza. Cada puerta cerrada parecía un fracaso a los ojos humanos, pero en silencio preparaba un destino mucho más alto.',
+            'La escena de la posada atraviesa los siglos y sigue planteando la misma pregunta silenciosa a la conciencia humana: ¿hay lugar para lo sagrado cuando la vida está llena de prisas, intereses y ruido? Porque la indiferencia rara vez nace de la maldad abierta, sino casi siempre de un corazón demasiado ocupado para advertir quién llama a la puerta.'
           ]
         }
       ]
@@ -683,8 +725,14 @@
       pages: [
         {
           paragraphs: [
-            'Lejos del bullicio de la ciudad, al pie de la colina, José y María encontraron refugio en una humilde gruta utilizada por los pastores. A la luz tibia del farol, descubrieron un sencillo pesebre lleno de paja y la compañía silenciosa de un manso buey. Allí, donde el mundo no miraba, Dios dispuso el primer palacio para su Hijo amado.',
-            'El Señor no eligió mármoles ni riquezas para entrar en la historia humana: eligió la pobreza, el silencio y la cercanía de los sencillos. Que esta víspera nos ayude a valorar lo verdaderamente esencial: la presencia de Dios, el calor del hogar y la gratitud por las cosas pequeñas que llenan la vida de sentido.'
+            'Dejando atrás las calles cerradas y el rumor lejano de la población, María y José descendieron por la ladera hasta encontrar una humilde gruta excavada en la roca, utilizada habitualmente por los pastores para resguardar el ganado. A la luz cálida del farol de José, contemplaron la sencillez extrema de aquel recinto: paredes ásperas de piedra, paja esparcida sobre el suelo, un pesebre de madera y la compañía mansa y silenciosa de un buey.',
+            'A ojos del mundo no era más que un refugio improvisado, pobre y oculto. Pero bajo la bóveda de estrellas que se asomaba por la entrada de la cueva, el cielo contemplaba con reverencia el lugar elegido desde la eternidad para acoger la entrada de Dios en la tierra.'
+          ]
+        },
+        {
+          paragraphs: [
+            'El Señor de todo lo creado renunció a la grandeza aparente, al oro y a las cortinas de los palacios, para nacer allí donde solo cabe lo auténtico. Quiso empezar su vida rodeado de silencio, sencillez y humildad, demostrando que su presencia no se mide por el lujo exterior, sino por la pureza y la disponibilidad del espacio que le recibe.',
+            'En la víspera de la Nochebuena, el sosiego de la gruta invita a mirar la propia existencia con otros ojos. Cuando se apaga el afán por lo superfluo y se vuelve a lo esencial, incluso una pobre cueva de piedra puede transformarse en el santuario más luminoso de la historia.'
           ]
         }
       ]
@@ -699,14 +747,20 @@
       pages: [
         {
           paragraphs: [
-            'Llegó por fin la noche santa. En el silencio profundo de la gruta, bajo el resplandor de la estrella de Belén, María dio a luz a su Hijo primogénito, lo envolvió en pañales y lo recostó con infinito amor en el pesebre. Junto a ella, José contemplaba en adoración al Niño tan esperado, mientras el buey y el burro acompañaban con su quietud aquel misterio de ternura.',
-            'En los campos vecinos, los ángeles anunciaron la gran alegría: «Hoy les ha nacido un Salvador, que es el Mesías, el Señor» (Lucas 2, 11). Llenos de sencillez, los pastores se acercaron de prisa para adorar al recién nacido y ofrecerle lo mejor que tenían.'
+            'La noche ha cerrado por completo sobre las colinas de Belén y un silencio profundo envuelve la campiña. Mientras la ciudad duerme ajena al acontecimiento que parte en dos la historia de la humanidad, en el resguardo de la humilde gruta ha llegado la hora esperada durante milenios. Bajo el rayo luminoso de la estrella, María dio a luz a su Hijo primogénito, lo envolvió con ternura en pañales y lo recostó sobre la paja del pesebre (Lucas 2, 1-7).',
+            'En aquel instante inefable, el Dios inmenso que sostiene el universo se hizo un niño frágil y pequeño, necesitado de abrigo y del calor humano. La luz que ningún invierno puede apagar comenzó a brillar suavemente en medio del mundo.'
           ]
         },
         {
           paragraphs: [
-            '¡Oh dulcísimo Niño de Belén! Hoy también nuestra familia se acerca a tu pesebre para adorarte con gratitud. No te ofrecemos oro ni riquezas, sino nuestro corazón abierto, nuestras alegrías, nuestras luchas y el deseo sincero de amarnos mejor.',
-            'Quédate con nosotros no solo en esta Nochebuena, sino todos los días del año: bendice este hogar, protege a nuestros seres queridos y haz que tu paz y tu luz permanezcan vivas siempre en nuestras almas. Amén.'
+            'Postrada junto al pesebre, la Virgen María contemplaba en silenciosa adoración el rostro de su Hijo, guardando todas aquellas maravillas en lo profundo de su corazón. A su lado, José velaba con reverencia y gratitud, sosteniendo el cayado de custodio y padre en la tierra, mientras el manso buey y el burro acompañaban con su quietud aquel misterio de paz. Ni la pobreza del techo ni el frío de la noche pudieron restar grandeza al momento más luminoso de los siglos.',
+            'Al mismo tiempo, en los campos cercanos, un resplandor celestial despertó a unos pastores que cuidaban sus rebaños durante la vigilia. El ángel del Señor les anunció la gran noticia: «No teman; les traigo una buena nueva que será motivo de gran alegría para todo el pueblo: hoy, en la ciudad de David, les ha nacido un Salvador, que es el Mesías, el Señor» (Lucas 2, 10-11).'
+          ]
+        },
+        {
+          paragraphs: [
+            'Enseguida una multitud del ejército celestial llenó el firmamento cantando: «¡Gloria a Dios en lo más alto de los cielos, y en la tierra paz a los hombres que Dios ama!». Convocados por aquel canto, los pastores no esperaron al amanecer: fueron de prisa hacia Belén y encontraron exactamente lo que se les había anunciado: a María, a José y al Niño acostado en el pesebre.',
+            'Desde la entrada de la gruta, aquellos hombres sencillos fueron los primeros testigos en adorar al Rey recién nacido. No trajeron riquezas ni coronas, sino la sinceridad de una fe despierta y la alegría de haber sido elegidos para contemplar el cumplimiento de la promesa. Así queda revelado para siempre el corazón de la Navidad: Dios viene al encuentro de los humildes, entra en la historia humana para quedarse y enciende en medio de la noche una luz que jamás se extinguirá.'
           ]
         }
       ]
