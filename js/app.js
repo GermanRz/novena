@@ -17,7 +17,7 @@
   const STORAGE_MEDIA_KEY = 'novena_media_mode';
   const STORAGE_VERSION_KEY = 'novena_text_version';
   const MIN_FONT_SIZE = 1;
-  const MAX_FONT_SIZE = 5;
+  const MAX_FONT_SIZE = 7;
   const DEFAULT_FONT_SIZE = 3;
   const DEFAULT_IMAGE_FIT = 'contain';
   const DEFAULT_MEDIA_MODE = DATA.mediaPriority === 'video-first' ? 'video-first' : 'image-first';
